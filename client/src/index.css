@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme { --font-sans: "IBM Plex Sans", system-ui, sans-serif; }
+body { @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100; font-variant-numeric: tabular-nums; }
+.field { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900; }
+.btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-slate-300 px-3 py-2 font-medium dark:border-slate-700; transition: transform 80ms; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { @apply cursor-default opacity-50; }
+.btn[aria-busy="true"] { cursor: progress; opacity: 1; }
+.btn-primary { @apply border-indigo-700 bg-indigo-700 text-white; }
+.btn-danger { @apply border-red-700 bg-red-700 text-white; }
+.skeleton { @apply relative h-14 overflow-hidden rounded-md bg-slate-200 dark:bg-slate-800; }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, #fff3, transparent); animation: sweep 1.2s infinite; }
+@keyframes sweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } .skeleton::after { display: none; } }
